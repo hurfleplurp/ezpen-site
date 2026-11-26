@@ -50,7 +50,7 @@ The game hero has a yellow leaderboard tab blending into the dark panel at the g
 The anonymous `GET https://ezpen.ink/v1/announcements.rss` returns the same read-only RSS 2.0 feed to every subscriber. Clients poll on launch and every 60 seconds, even with Online disabled, without sending their version or identity. Each item's `ggezpen:maxVersion` (`urn:ggezpen:notices:v1`) targets versions equal or below that number; `*` means everyone. Subscribers filter numerically on the client and display only literal plain-text descriptions. No applicable items hides the ticker. Notices persist in SQLite; no service restart is required. Public writes, automatic actions and downloads are not supported. The old plain-text endpoint remains only for released-client compatibility.
 
 The backend permanently publishes its latest release at `/v1/latest-version`.
-Operators set it after publishing with `node .\server.mjs latest-version 0.3.10`
+Operators set it after publishing with `node .\server.mjs latest-version 0.3.11`
 using the existing backend data environment. Only older versions receive an
 update prompt, in preference to ordinary notices. Current/newer clients remain quiet
 unless an applicable explicit notice is published. **F8** or the ticker close button dismisses
@@ -68,7 +68,7 @@ It accepts at most 512 printable ASCII characters, preserves spaces/quotes, vali
 
 ## Download configuration
 
-ggezPen v0.3.10 downloads are mirrored on the same origin under
+ggezPen v0.3.11 downloads are mirrored on the same origin under
 `/downloads/ggezpen/`, avoiding GitHub asset gateway outages. When staging a
 production build (including Vercel), copy the four hash-verified public release
 assets (`ggezPen.exe`, `ggezPenGenerate.exe`, `GGEZPEN-OVERVIEW.md`,
@@ -79,7 +79,7 @@ repository. GitHub remains the release archive and release-notes destination.
 
 The download section links to the free ezPen Windows executable (`ezPen-offline.exe`) and SHA-256 checksums in `hurfleplurp/ezPen-releases`, while presenting `ezPen Online` as a paid edition button without a direct download link. The default links work without JavaScript and follow the latest GitHub release. Optional Vercel environment variables can override them when JavaScript is enabled:
 
-The current version (`v0.3.3`) and approximate size beside the download button are maintained in `index.html` (`ezPen-offline.exe`: 4,640,256 bytes, ~4.6 MB). Update them when publishing a release with a different version or executable size. They are hidden when a custom executable URL is configured.
+The current version (`v0.3.4`) and approximate size beside the download button are maintained in `index.html` (`ezPen-offline.exe`: 4,285,440 bytes, ~4.3 MB). Update them when publishing a release with a different version or executable size. They are hidden when a custom executable URL is configured.
 
 | Variable | Purpose |
 | --- | --- |
@@ -92,7 +92,7 @@ For local configuration, copy `.env.example` to `.env.local`. Vite embeds these 
 
 ## Visuals and product copy
 
-- ggezPen has its own companion page at `/ggezpen.html`, with a grey header and title area above a darker, colourful page. Its locally hosted Proggy Square font matches the game; use font sizes that are whole multiples of 16px, its native glyph-grid size. Proggy Vector supplies symbols missing from Square. Both fonts and their licenses come from the official `bluescan/proggyfonts` project. Its ribbon artwork is decorative, not a gameplay capture. Download links use same-origin mirrors of the public release in `hurfleplurp/ggezPen-releases`, including the optional chart generator and checksums. The approximate game download size is maintained in `ggezpen.html` (14,162,974 bytes, about 14.2 MB). Leaderboards are live on the VPS, with ranked play to follow. Both applications are labelled free beside their download actions. Supporting browsers animate navigation between the two pages with a vertical-axis flip; other browsers and visitors who prefer reduced motion get normal navigation.
+- ggezPen has its own companion page at `/ggezpen.html`, with a grey header and title area above a darker, colourful page. Its locally hosted Proggy Square font matches the game; use font sizes that are whole multiples of 16px, its native glyph-grid size. Proggy Vector supplies symbols missing from Square. Both fonts and their licenses come from the official `bluescan/proggyfonts` project. Its ribbon artwork is decorative, not a gameplay capture. Download links use same-origin mirrors of the public release in `hurfleplurp/ggezPen-releases`, including the optional chart generator and checksums. The approximate game download size is maintained in `ggezpen.html` (13,064,330 bytes, about 13.1 MB). Leaderboards are live on the VPS, with ranked play to follow. Both applications are labelled free beside their download actions. Supporting browsers animate navigation between the two pages with a vertical-axis flip; other browsers and visitors who prefer reduced motion get normal navigation.
 - A concise chalkboard-inspired page: blue-black grain, chalk-white type, handwritten notes, and marker strokes. Four `--art-*` accent tokens in `src/style.css` are sampled directly from `public/ezpen-main.png`: purple `#8a1bff`, magenta `#ec2dff`, cyan `#00e7e7`, and yellow `#f1f907`. The original softer accents remain available for other text and details. The site stays dark under both system preferences and uses local system fonts, with no external font requests.
 - Optimised supplied logo derivatives live in `public/brand`; originals are untouched in `Logos`. Both derivatives preserve the full nontransparent artwork bounds with transparent padding, including the complete bottom flourish. Do not crop using assumed source-image dimensions. A regression test compares their silhouettes against the originals.
 - The hero displays the supplied artwork in `public/ezpen-main.png`. There is no browser drawing demo or imitation application UI.
