@@ -71,7 +71,7 @@ test('page loads cleanly, navigation works, and the public download is offered',
   await expect(page).toHaveURL(/#download$/);
   await expect(page.getByRole('link', { name: 'SHA-256 checksums' })).toHaveAttribute('href', 'https://github.com/hurfleplurp/ezPen-releases/releases/latest/download/SHA256SUMS.txt');
   await expect(page.locator('#download-version')).toBeVisible();
-  await expect(page.locator('#download-version')).toHaveText(/v0\.3\.5/);
+  await expect(page.locator('#download-version')).toHaveText(/v0\.3\.6/);
   await expect(page.locator('#download-size')).toBeVisible();
   await expect(page.locator('#download-size')).toHaveText(/~3\.3 MB/);
   await expect(page.locator('#download-action a')).toHaveCount(2);
@@ -106,7 +106,7 @@ test('default release links work without JavaScript', async ({ browser }) => {
     await expect(page.getByRole('link', { name: 'Download ezPen' })).toHaveAttribute('href', 'https://github.com/hurfleplurp/ezPen-releases/releases/latest/download/ezPen-offline.exe');
     await expect(page.locator('#online-button')).toHaveText('ezPen Online');
     await expect(page.getByRole('link', { name: 'SHA-256 checksums' })).toHaveAttribute('href', 'https://github.com/hurfleplurp/ezPen-releases/releases/latest/download/SHA256SUMS.txt');
-    await expect(page.locator('#download-version')).toHaveText(/v0\.3\.5/);
+    await expect(page.locator('#download-version')).toHaveText(/v0\.3\.6/);
     await expect(page.locator('#download-size')).toHaveText(/~3\.3 MB/);
   } finally {
     await context.close();
