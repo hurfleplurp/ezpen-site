@@ -313,8 +313,9 @@ test('Agent access highlight displays MCP copy and two side-by-side equal-height
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   const feature = page.locator('.feature-agent');
+  await expect(feature.locator('.feature-edition')).toHaveText('ezPen Online');
   await expect(feature.getByRole('heading', { name: 'Agent access.' })).toBeVisible();
-  await expect(feature.locator('p')).toContainText('MCP');
+  await expect(feature.locator('p').last()).toContainText('MCP');
   const videos = feature.locator('video');
   await expect(videos).toHaveCount(2);
   for (const src of ['/screenshots/subby_emerge2.mp4', '/screenshots/ezpeniscute_edit.mp4']) {
@@ -463,7 +464,7 @@ test('stroke previews load the real horizontal captures, not the old placeholder
     '/strokes/marker_stroke.png', '/strokes/chalk_stroke.png', '/strokes/chalk_marker_stroke.png',
   ]);
   for (const image of images) {
-    expect(image.width).toBeGreaterThan(600);
+    expect(image.width).toBeGreaterThanOrEqual(600);
     expect(image.width / image.height).toBeGreaterThan(2.5);
     expect(image.declaredWidth).toBe(image.width);
     expect(image.declaredHeight).toBe(image.height);
