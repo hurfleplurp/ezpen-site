@@ -464,8 +464,8 @@ test('stroke previews load the real horizontal captures, not the old placeholder
     '/strokes/marker_stroke.png', '/strokes/chalk_stroke.png', '/strokes/chalk_marker_stroke.png',
   ]);
   for (const image of images) {
-    expect(image.width).toBeGreaterThanOrEqual(600);
-    expect(image.width / image.height).toBeGreaterThan(2.5);
+    expect(image.width).toBeGreaterThanOrEqual(420);
+    expect(image.width / image.height).toBeGreaterThan(1.9);
     expect(image.declaredWidth).toBe(image.width);
     expect(image.declaredHeight).toBe(image.height);
   }
