@@ -2,6 +2,15 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { publicHttpsUrl } from '../src/urls';
 
+test('offline editor privacy policy is linked and accessible', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Privacy policy' }).click();
+  await expect(page).toHaveURL(/\/ezpen-privacy\.html$/);
+  await expect(page.getByRole('heading', { name: 'ezPen privacy policy' })).toBeVisible();
+  await expect(page.getByText('This policy covers the free, offline Windows edition', { exact: false })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'admin@ezpen.ink' })).toHaveAttribute('href', 'mailto:admin@ezpen.ink');
+});
+
 test('web logos preserve the complete original silhouette with transparent margins', async ({ page }) => {
   await page.goto('/');
   for (const [original, asset] of [['ezPenMaster.png', 'ezpen.png'], ['ezPenMaster_white.png', 'ezpen-white.png']]) {
