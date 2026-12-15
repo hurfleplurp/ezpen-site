@@ -11,10 +11,10 @@
   </head>
   <body>
     <h1>ggezPen privacy and recovery</h1>
-    <p>Last updated: December 13, 2026</p>
+    <p>Last updated: December 15, 2026</p>
     <p>Online play is optional and is off by default. Offline play does not require registration or leaderboard uploads. You can play imported music locally; imported audio is not uploaded to the leaderboard.</p>
     <h2>Information used for online play</h2>
-    <p>When you enable Online, the game registers your chosen handle and a public key derived from a random private credential. The service uses these to reserve the handle and verify signed requests without receiving your private credential. The game stores the credential locally using Windows DPAPI; this protects it from other Windows accounts and offline disk access, but not from other processes running as your Windows user.</p>
+    <p>When you enable Online, the game registers your chosen handle and a public key derived from a random private credential. The service uses these to reserve the handle and verify signed requests without receiving your private credential. The game stores the credential locally in <code>%LOCALAPPDATA%\ggezPen</code>; Windows user-profile permissions protect it from other Windows accounts on the device, but not from other processes running as your Windows user or offline disk access.</p>
     <p>Completed runs on official charts are submitted automatically while Online is enabled. The service processes scores, replay data, submission times, game version, run-verification tokens and gameplay statistics to operate and protect the leaderboards. Replays contain input timing, positions, pressure, device flags and calibration, not music or local file paths. Practice and imported charts are not submitted. If a submission fails, the game can keep it in a local queue and retry it when Online is enabled again.</p>
     <p>The game also checks for shared service announcements while Online is enabled; older versions may check even when Online is off. The server and its hosting infrastructure receive the IP address needed to respond to network requests and may retain diagnostic logs. Older versions of the game used a hashed Windows-installation fingerprint; legacy records may remain in the database.</p>
     <h2>What is public</h2>
