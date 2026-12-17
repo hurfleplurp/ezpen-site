@@ -22,8 +22,11 @@ test('game page and product navigation work without JavaScript', async ({ browse
     const page = await context.newPage();
     await page.goto('http://127.0.0.1:4178/ggezpen.html');
     await expect(page.getByRole('heading', { name: 'ggezPen.' })).toBeVisible();
-    for (const link of await page.getByRole('link', { name: 'Download ggezPen' }).all()) {
-      await expect(link).toHaveAttribute('href', '/downloads/ggezpen/ggezPen.exe');
+    const downloads = page.locator('.game-download');
+    await expect(downloads).toHaveCount(2);
+    for (const section of await downloads.all()) {
+      await expect(section.getByRole('link', { name: 'Download ggezPen' })).toHaveAttribute('href', '/downloads/ggezpen/ggezPen.exe');
+      await expect(section.getByRole('link', { name: 'Microsoft Store' })).toHaveAttribute('href', 'https://apps.microsoft.com/detail/9nj6zlpd41ct');
     }
     await expect(page.getByRole('link', { name: 'Chart generator' })).toHaveAttribute('href', '/downloads/ggezpen/ggezPenGenerate.exe');
     await expect(page.getByRole('link', { name: 'SHA-256 checksums' })).toHaveAttribute('href', '/downloads/ggezpen/SHA256SUMS.txt');
